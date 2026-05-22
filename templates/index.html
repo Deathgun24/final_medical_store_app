@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Medical Store</title>
+<style>
+body{
+font-family:Arial;
+padding:40px;
+background:#f4f7fb;
+}
+.container{
+max-width:700px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:12px;
+}
+button{
+padding:12px 20px;
+background:#1a4480;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Subir datos SARIMA</h1>
+
+<input type="file" id="fileInput">
+
+<br><br>
+
+<button id="uploadBtn">Subir archivo</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const uploadBtn = document.getElementById("uploadBtn");
+
+uploadBtn.addEventListener("click", async () => {
+
+    const fileInput = document.getElementById("fileInput");
+
+    if(!fileInput.files[0]){
+        alert("Selecciona archivo");
+        return;
+    }
+
+    const form = new FormData();
+
+    form.append("file", fileInput.files[0]);
+
+    const response = await fetch("/api/upload-sarima", {
+        method: "POST",
+        body: form
+    });
+
+    const data = await response.json();
+
+    document.getElementById("result").innerHTML =
+        "Filas insertadas: " + data.rows_inserted;
+
+});
+
+</script>
+
+</body>
+</html>
